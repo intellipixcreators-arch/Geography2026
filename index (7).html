@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التوقعات النهائية - مستشار الدراسات الإجتماعية للشهادة الإعدادية 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #1e3a5f 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        .section-content.active {
+            max-height: none;
+        }
+        .point-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+        }
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+        .scroll-top {
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .scroll-top.visible {
+            opacity: 1;
+        }
+        /* Side Tabs */
+        .side-tabs {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .side-tab {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            padding: 15px 10px;
+            border-radius: 10px 0 0 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: -3px 3px 10px rgba(0,0,0,0.2);
+        }
+        .side-tab:hover {
+            transform: translateX(-5px);
+        }
+        .side-tab.unit3-tab {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+        }
+        .side-tab.unit4-tab {
+            background: linear-gradient(135deg, #9333ea, #7c3aed);
+            color: white;
+        }
+        .side-tab.terms-tab {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: white;
+        }
+        .side-tab.figures-tab {
+            background: linear-gradient(135deg, #ea580c, #c2410c);
+            color: white;
+        }
+        .side-tab.explain-tab {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+        }
+        .side-tab.results-tab {
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .side-tabs {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-8 shadow-2xl sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h1 class="text-3xl md:text-4xl font-bold mb-2">📚 التوقعات النهائية</h1>
+                <h2 class="text-xl md:text-2xl font-semibold text-yellow-300">مستشار الدراسات الإجتماعية للشهادة الإعدادية 2026</h2>
+                <p class="text-lg mt-2 text-blue-200">معلومات شاملة على منهج التاريخ</p>
+            </div>
+            <div class="mt-6 flex flex-wrap justify-center gap-4">
+                <div class="bg-white/20 backdrop-blur rounded-lg px-4 py-2 flex items-center gap-2">
+                    <span class="text-2xl">👨‍🏫</span>
+                    <span class="font-bold">إعداد / مستر جابر</span>
+                </div>
+                <div class="bg-amber-500 rounded-lg px-4 py-2 flex items-center gap-2">
+                    <span class="text-xl">🏫</span>
+                    <span class="font-bold text-sm">The British School, Alexandria "BSA"</span>
+                </div>
+                <a href="mailto:mgaber@bsalex.net" class="bg-red-500 hover:bg-red-600 rounded-lg px-4 py-2 flex items-center gap-2 transition">
+                    <span class="text-xl">📧</span>
+                    <span class="text-sm">mgaber@bsalex.net</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md py-4 sticky top-32 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="scrollToSection('unit3')" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm transition">الوحدة الثالثة</button>
+                <button onclick="scrollToSection('unit4')" class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm transition">الوحدة الرابعة</button>
+                <button onclick="scrollToSection('terms')" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm transition">المصطلحات</button>
+                <button onclick="scrollToSection('figures')" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm transition">الشخصيات</button>
+                <button onclick="scrollToSection('explain')" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm transition">بم تفسر</button>
+                <button onclick="scrollToSection('results')" class="bg-teal-500 hover:bg-teal-600 text-white px-4 py-2 rounded-lg text-sm transition">ما النتائج</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8">
+        
+        <!-- Unit 3 -->
+        <section id="unit3" class="mb-12">
+            <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-2xl p-6 mb-6 shadow-xl">
+                <h2 class="text-2xl md:text-3xl font-bold text-center">📖 الوحدة الثالثة</h2>
+            </div>
+
+            <!-- Lesson 1 - Unit 3 -->
+            <div class="mb-8">
+                <button onclick="toggleSection('lesson1-3')" class="w-full bg-white rounded-xl p-4 shadow-lg flex justify-between items-center hover:bg-blue-50 transition">
+                    <h3 class="text-xl font-bold text-blue-800">📝 الدرس الأول - الوحدة الثالثة</h3>
+                    <span id="arrow-lesson1-3" class="text-2xl transition-transform">⬇️</span>
+                </button>
+                <div id="lesson1-3" class="section-content mt-4 space-y-3">
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">1</span>
+                        <p class="mt-2 text-gray-700">في أواخر القرن الـ 15 م و أوائل القرن الـ 16 م حصل صراع بين ثلاث قوى في العالم الإسلامي.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">2</span>
+                        <p class="mt-2 text-gray-700">قامت دولة المماليك في مصر والحجاز والشام وجزء من ساحل إفريقيا الشرقي المطل على البحر الأحمر.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">3</span>
+                        <p class="mt-2 text-gray-700">بعد اكتشاف البرتغاليين طريق رأس الرجاء الصالح وتدمير الأسطول المملوكي في معركة ديو البحرية تدهورت الأوضاع الاقتصادية للمماليك.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">4</span>
+                        <p class="mt-2 text-gray-700">قامت الدولة الصفوية في إيران وعاصمتها تبريز.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">5</span>
+                        <p class="mt-2 text-gray-700">لم يتجه سليم الأول نحو أوروبا بسبب تفوق أوروبا حضارياً وعسكريا واتجه إلى الشرق مع بداية القرن الـ 16م.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">6</span>
+                        <p class="mt-2 text-gray-700">بعد معركة مرج دابق أصبحت الشام ولاية عثمانية وبعد معركة الريدانية أصبحت مصر ولاية عثمانية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">7</span>
+                        <p class="mt-2 text-gray-700">تم هزيمة المماليك في معركتي مرج دابق بقيادة قنصوة الغوري وفي الريدانية بقيادة طومان باي.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">8</span>
+                        <p class="mt-2 text-gray-700">تحولت مصر لولاية عثمانية معزولة عن المؤثرات الحضارية الحديثة لمدة 4 قرون.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">9</span>
+                        <p class="mt-2 text-gray-700">تكون الحكم العثماني في مصر من عدة هيئات (الوالي أو الباشا - الديوان - ديوان القاهرة - الحامية العثمانية - إدارة الأقاليم).</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">10</span>
+                        <p class="mt-2 text-gray-700">استقل على بك الكبير بحكم مصر وصار الحاكم الفعلي لها عام 1768م.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">11</span>
+                        <p class="mt-2 text-gray-700">انحاز محمد بك أبو الدهب للسلطان العثماني بعد دخوله دمشق واتفق معه ضد على بك الكبير.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">12</span>
+                        <p class="mt-2 text-gray-700">تدهورت الزراعة والصناعة والتجارة في مصر أثناء الحكم العثماني.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">13</span>
+                        <p class="mt-2 text-gray-700">طبقت الدولة العثمانية حق الانتفاع في الزراعة والذي قام بإلغائه هو محمد سعيد باشا باللائحة السعيدية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">14</span>
+                        <p class="mt-2 text-gray-700">مع ضعف الدولة العثمانية في منتصف القرن الـ 17 طبقت نظام الالتزام والذي قام بإلغائه هو محمد علي باشا.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">15</span>
+                        <p class="mt-2 text-gray-700">تدهورت الصناعة عندما قام السلطان العثماني سليم الأول بإرسال أمهر الصناع والحرفيين إلى الآستانة.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">16</span>
+                        <p class="mt-2 text-gray-700">اتسم المجتمع العثماني بالطبقية حيث انقسم إلى طبقة الحكام والمحكومين.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">17</span>
+                        <p class="mt-2 text-gray-700">تكونت طبقة الحكام من الأتراك والعثمانيين والمماليك يتمتعون بكافة السلطات في شئون الحكم والإدارة والجيش.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">18</span>
+                        <p class="mt-2 text-gray-700">تكونت طبقة المحكومين من طبقة وسطى محدودة بها المشايخ وعلماء الأزهر ورجال الدين وكبار التجار وطبقة دنيا أكثرية وبها صغار الحرفيين وعامة الناس وعانت من الفقر والظلم وتفشي الأمراض والأوبئة.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-blue-500">
+                        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">19</span>
+                        <p class="mt-2 text-gray-700">اتسمت الحياة الفكرية بالجمود والتخلف واهتزت مكانة الأزهر وانتشر الجهل والدجل والشعوذة والخرافات.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 2 - Unit 3 -->
+            <div class="mb-8">
+                <button onclick="toggleSection('lesson2-3')" class="w-full bg-white rounded-xl p-4 shadow-lg flex justify-between items-center hover:bg-green-50 transition">
+                    <h3 class="text-xl font-bold text-green-800">📝 الدرس الثاني - الوحدة الثالثة</h3>
+                    <span id="arrow-lesson2-3" class="text-2xl transition-transform">⬇️</span>
+                </button>
+                <div id="lesson2-3" class="section-content mt-4 space-y-3">
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">20</span>
+                        <p class="mt-2 text-gray-700">بدأ في أواخر القرن 17 واستمر طوال القرن 18 التنافس الاستعماري بين إنجلترا وفرنسا.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">21</span>
+                        <p class="mt-2 text-gray-700">استجابت حكومة فرنسا لرسالة القنصل الفرنسي تقارير تفيد بسوء الأوضاع السياسية والداخلية وطالبهم بإرسال حملة عسكرية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">22</span>
+                        <p class="mt-2 text-gray-700">أبحرت الحملة الفرنسية من ميناء طولون بجنوب فرنسا بقيادة نابليون بونابرت.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">23</span>
+                        <p class="mt-2 text-gray-700">اصطحب نابليون معه مجموعة من العلماء في مختلف المجالات وأحضر معه مطبعتين فرنسية وعربية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">24</span>
+                        <p class="mt-2 text-gray-700">استولت الحملة على الإسكندرية بعد مقاومة أهلها بزعامة السيد محمد كريم وتم إعدامه في سبتمبر 1798م.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">25</span>
+                        <p class="mt-2 text-gray-700">وقعت أول معركة بين المماليك والفرنسيين عند مدينة شبراخيت وثاني معركة بينهم كانت إمبابة.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">26</span>
+                        <p class="mt-2 text-gray-700">هزم المماليك في المعركتين بسبب اعتماد المماليك على الفروسية بينما استخدم الفرنسيون المدافع والمعدات الحديثة.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">27</span>
+                        <p class="mt-2 text-gray-700">دخل نابليون القاهرة بعد أن أمن العلماء والمشايخ على الأرواح والأموال.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">28</span>
+                        <p class="mt-2 text-gray-700">تم تحطيم وهزيمة الأسطول الفرنسي من نلسون قائد الأسطول الإنجليزي في موقعة أبي قير البحرية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">29</span>
+                        <p class="mt-2 text-gray-700">تعاظم الشعور الوطني لدى المصريين بعد فشل القوات الفرنسية في إخضاع أهالي الصعيد بسبب حرب المناوشات.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">30</span>
+                        <p class="mt-2 text-gray-700">تحركت ثورة القاهرة الأولى من الجامع الأزهر الشريف لذلك اقتحم نابليون الجامع الأزهر بالخيول هو وجنوده.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">31</span>
+                        <p class="mt-2 text-gray-700">قام نابليون بحملته على الشام للقضاء على الحملة البرية (الجيش العثماني) القادم من جهة الشام.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">32</span>
+                        <p class="mt-2 text-gray-700">تحالف كل من روسيا وإنجلترا والدولة العثمانية لإخراج الحملة الفرنسية من مصر فقاموا بإعداد حملتين: الحملة البحرية قادمة من البحر المتوسط من جزيرة رودس - والحملة البرية قادمة من جهة الشام.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">33</span>
+                        <p class="mt-2 text-gray-700">ارتكب نابليون مذبحة بشرية في يافا لذلك استبسل أهالي عكا في الدفاع عنها بقيادة أحمد باشا الجزار.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">34</span>
+                        <p class="mt-2 text-gray-700">عاد نابليون إلى مصر بعد فشل حملته على الشام بسبب فشله في فتح مدينة عكا.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">35</span>
+                        <p class="mt-2 text-gray-700">عاد نابليون سرا بعد هزيمته في موقعة أبي قير البرية من الأسطول العثماني وترك قيادة الحملة لـ كليبر.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">36</span>
+                        <p class="mt-2 text-gray-700">كان كليبر من أنصار الرحيل عن مصر لأن الحملة تهددها الأخطار من كل جانب لذلك عقد اتفاقية العريش.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">37</span>
+                        <p class="mt-2 text-gray-700">عقد كليبر اتفاقية العريش مع الدولة العثمانية لخروج الحملة الفرنسية من مصر على نفقة الأسطول العثماني.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">38</span>
+                        <p class="mt-2 text-gray-700">فشلت اتفاقية العريش بسبب رفض الحكومة البريطانية الاتفاق إلا أن يسلم الفرنسيين أنفسهم كأسرى حرب.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">39</span>
+                        <p class="mt-2 text-gray-700">اشتعلت ثورة القاهرة الثانية من حي بولاق بقيادة السيد عمر مكرم - ودمر كليبر حي بولاق بالمدافع.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-green-500">
+                        <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">40</span>
+                        <p class="mt-2 text-gray-700">بعد مقتل كليبر على يد سليمان الحلبي تولى قيادة الحملة بعده مينو وخرجت الحملة من مصر في عهد مينو.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 3 - Unit 3 -->
+            <div class="mb-8">
+                <button onclick="toggleSection('lesson3-3')" class="w-full bg-white rounded-xl p-4 shadow-lg flex justify-between items-center hover:bg-purple-50 transition">
+                    <h3 class="text-xl font-bold text-purple-800">📝 الدرس الثالث - الوحدة الثالثة</h3>
+                    <span id="arrow-lesson3-3" class="text-2xl transition-transform">⬇️</span>
+                </button>
+                <div id="lesson3-3" class="section-content mt-4 space-y-3">
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">41</span>
+                        <p class="mt-2 text-gray-700">ثار الشعب المصري ضد الولاة العثمانيين والمماليك بسبب فرض الضرائب والإتاوات على الأهالي.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">42</span>
+                        <p class="mt-2 text-gray-700">انضم محمد علي إلى ثورة الشعب المصري لأنه خشي أن الثورة قد تصيب جنوده.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">43</span>
+                        <p class="mt-2 text-gray-700">كسب محمد علي ثقة وعطف زعماء الشعب المصري ونظروا إليه كرجل عادل يحب العدل ويكره الظلم.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">44</span>
+                        <p class="mt-2 text-gray-700">بعد يوم 13 مايو 1805م انتصاراً لإرادة الشعب المصري لأن في هذا اليوم قرر زعماء الشعب عزل خورشيد باشا وتعيين محمد علي بعد أن أخذوا عليه العهود والمواثيق بأن يحكم بالعدل وألا يبرم أمراً دون الرجوع إليهم.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">45</span>
+                        <p class="mt-2 text-gray-700">حاولت إنجلترا نقل محمد علي فأقنعت السلطان العثماني بعزل محمد علي وتولية محمد بك الألفي أو أي والي آخر؛ فأصدر السلطان العثماني فرمان بنقل محمد علي إلى سالونيك عام 1806م.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">46</span>
+                        <p class="mt-2 text-gray-700">حصل صراع بين المماليك وإنجلترا والعثمانيين على حكم مصر وحرصت إنجلترا على السيطرة على مصر عقب خروج الحملة الفرنسية لتأمين طريق مواصلاتها إلى الهند وضمان مصالحها في المنطقة.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">47</span>
+                        <p class="mt-2 text-gray-700">أرسلت إنجلترا حملة على مصر بقيادة فريزر عام 1807م لاحتلال مصر وخلع محمد علي وتعيين محمد بك الألفي.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">48</span>
+                        <p class="mt-2 text-gray-700">نفى محمد علي عمر مكرم إلى دمياط لرغبته في الانفراد بحكم مصر دون وصاية شعبية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">49</span>
+                        <p class="mt-2 text-gray-700">انفرد محمد علي تماماً بحكم مصر بعد ما تخلص من المماليك في مذبحة القلعة لأنهم مصدر القلق والفوضى.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">50</span>
+                        <p class="mt-2 text-gray-700">طبق محمد علي نظام الاحتكار ليضمن الدخول في سوق التجارة الدولية منافساً غيره من الدول.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">51</span>
+                        <p class="mt-2 text-gray-700">نشطت التجارة الداخلية والخارجية في عهد محمد علي بسبب الاستقرار الداخلي وازدهار الزراعة والصناعة.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">52</span>
+                        <p class="mt-2 text-gray-700">تدهورت طبقة التجار في عهد محمد علي بسبب تطبيق نظام الاحتكار في التجارة.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">53</span>
+                        <p class="mt-2 text-gray-700">كان سبب اهتمام محمد علي بالتعليم والثقافة حاجته الموظفين لسد حاجة المصالح الحكومية وفنيين متخصصين لسد حاجة الجيش والأسطول.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">54</span>
+                        <p class="mt-2 text-gray-700">استعان محمد علي بالخبرات الأجنبية في الجيش مثل الكولونيل سيف للتدريب في المدارس العسكرية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">55</span>
+                        <p class="mt-2 text-gray-700">استعان محمد علي ببعض الأساتذة الأجانب للتدريس في المدارس العليا والمساهمة في الترجمة.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">56</span>
+                        <p class="mt-2 text-gray-700">أنشأ محمد علي المطبعة الأميرية في بولاق لطبع الكتب المدرسية والأدبية والفنية وإصدار صحيفة الوقائع المصرية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">57</span>
+                        <p class="mt-2 text-gray-700">اهتم محمد علي ببناء القوة العسكرية لأنه أدرك أنها الدعامة الأساسية لتحقيق أهدافه في بناء الدولة الحديثة.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">58</span>
+                        <p class="mt-2 text-gray-700">كانت جميع مشروعات محمد علي العمرانية والتعليمية بهدف سد حاجة الجيش.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">59</span>
+                        <p class="mt-2 text-gray-700">اهتم محمد بالتنظيم الإداري في مصر ليحقق السيطرة الكاملة على جميع شئون البلاد.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">60</span>
+                        <p class="mt-2 text-gray-700">كانت حروب شبه الجزيرة العربية بأمر من السلطان العثماني بهدف القضاء على الحركة الوهابية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">61</span>
+                        <p class="mt-2 text-gray-700">كانت حروب السودان برغبة محمد علي من أجل تحقيق مكاسب سياسية واقتصادية وعسكرية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">62</span>
+                        <p class="mt-2 text-gray-700">كانت حرب المورة في اليونان بأمر من السلطان العثماني للقضاء على ثورة اليونان الذين طالبوا بالاستقلال عن العثمانيين.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">63</span>
+                        <p class="mt-2 text-gray-700">كانت حروب الشام برغبة محمد علي وكانت بسبب توتر العلاقة بين السلطان العثماني ومحمد علي بسبب تفاوض الدول الأوروبية معه مباشرة دون الرجوع إلى السلطان العثماني.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-purple-500">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">64</span>
+                        <p class="mt-2 text-gray-700">عقدت الدول الأوروبية معاهدة لندن مع السلطان العثماني ضد محمد علي لأن محمد علي يمثل خطراً على التوازن الدولي نتيجة لانتصاراته على السلطان العثماني.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Unit 4 -->
+        <section id="unit4" class="mb-12">
+            <div class="bg-gradient-to-r from-purple-600 to-purple-800 text-white rounded-2xl p-6 mb-6 shadow-xl">
+                <h2 class="text-2xl md:text-3xl font-bold text-center">📖 الوحدة الرابعة</h2>
+            </div>
+
+            <!-- Lesson 1 - Unit 4 -->
+            <div class="mb-8">
+                <button onclick="toggleSection('lesson1-4')" class="w-full bg-white rounded-xl p-4 shadow-lg flex justify-between items-center hover:bg-orange-50 transition">
+                    <h3 class="text-xl font-bold text-orange-800">📝 الدرس الأول - الوحدة الرابعة</h3>
+                    <span id="arrow-lesson1-4" class="text-2xl transition-transform">⬇️</span>
+                </button>
+                <div id="lesson1-4" class="section-content mt-4 space-y-3">
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-orange-500">
+                        <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">65</span>
+                        <p class="mt-2 text-gray-700">تعاقب على حكم مصر مجموعة من خلفاء محمد علي لم يكونوا على شاكلته من حيث القوة والوعي.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-orange-500">
+                        <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">66</span>
+                        <p class="mt-2 text-gray-700">توقفت حركة النهضة في عهد عباس باشا الأول بسبب إغلاق معظم المدارس والمصانع وتخفيض الجيش وتعطيل الترسانة.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-orange-500">
+                        <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">67</span>
+                        <p class="mt-2 text-gray-700">كان للخديو إسماعيل جانب إنساني حيث وجه حملات حربية إلى الأقاليم الاستوائية لمنع تجارة الرقيق.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-orange-500">
+                        <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">68</span>
+                        <p class="mt-2 text-gray-700">وصلت الدولة المصرية لأقصى اتساعها في عهد الخديو إسماعيل حيث امتد نفوذه على ساحل البحر الأحمر بأكمله ووصل إلى المنابع الاستوائية لنهر النيل.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-orange-500">
+                        <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">69</span>
+                        <p class="mt-2 text-gray-700">كان صندوق الدين بمثابة خزانة فرعية للخزانة المصرية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-orange-500">
+                        <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">70</span>
+                        <p class="mt-2 text-gray-700">طالبت لجنة التحقيق العليا الأوروبية أن يتنازل الخديو إسماعيل عن أطيانه وأطيان عائلته إلى وزارة مسئولة.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-orange-500">
+                        <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">71</span>
+                        <p class="mt-2 text-gray-700">كانت الوزارة المسئولة في عهد إسماعيل برئاسة نوبار باشا وكانت تعرف بالوزارة المختلطة لوجود بها وزيرين أجنبيين.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-orange-500">
+                        <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">72</span>
+                        <p class="mt-2 text-gray-700">تم عزل الخديو إسماعيل وتعيين مكانه الخديو توفيق بعد ما قام بعزل الوزيرين الأجنبيين من الوزارة المختلطة.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 2 - Unit 4 -->
+            <div class="mb-8">
+                <button onclick="toggleSection('lesson2-4')" class="w-full bg-white rounded-xl p-4 shadow-lg flex justify-between items-center hover:bg-red-50 transition">
+                    <h3 class="text-xl font-bold text-red-800">📝 الدرس الثاني - الوحدة الرابعة</h3>
+                    <span id="arrow-lesson2-4" class="text-2xl transition-transform">⬇️</span>
+                </button>
+                <div id="lesson2-4" class="section-content mt-4 space-y-3">
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-red-500">
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">73</span>
+                        <p class="mt-2 text-gray-700">أول وزارة في عهد توفيق كانت وزارة رياض باشا ثم وزارة شريف باشا ثم وزارة محمود سامي البارودي ثم وزارة راغب باشا.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-red-500">
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">74</span>
+                        <p class="mt-2 text-gray-700">اللائحة الأساسية لعام 1881 (الدستور) لم تتضمن حق المجلس في مناقشة الميزانية وكانت في عهد شريف باشا.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-red-500">
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">75</span>
+                        <p class="mt-2 text-gray-700">اللائحة الأساسية لعام 1882 (الدستور) تضمنت حق المجلس في مناقشة الميزانية وكانت في عهد البارودي.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-red-500">
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">76</span>
+                        <p class="mt-2 text-gray-700">محتوى المذكرة المشتركة الأولى كانت رغبة بريطانيا وفرنسا في حل مجلس النواب وتأييد موقف الخديو أمام الوطنيين ولكن لم تحقق أهدافها - وأرسلتها بريطانيا وفرنسا بعد إصرار مجلس النواب على مناقشة الميزانية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-red-500">
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">77</span>
+                        <p class="mt-2 text-gray-700">محتوى المذكرة المشتركة الثانية طالبت بريطانيا وفرنسا بإقالة وزارة البارودي وإبعاد عرابي وزملائه خارج البلاد وكانت تؤيد موقف الخديو توفيق أمام العسكريين - وأرسلتها بريطانيا وفرنسا بعد توتر العلاقة بين وزارة البارودي والخديو توفيق بعد حادثة الضباط الشراكسة.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-red-500">
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">78</span>
+                        <p class="mt-2 text-gray-700">في معركة كفر الدوار تمكن العرابيون من صد هجمات القوات البريطانية وفي معركة التل الكبير تمكنت قوات الاحتلال البريطاني من هزيمة العرابيين.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-red-500">
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">79</span>
+                        <p class="mt-2 text-gray-700">تم نفي زعماء الثورة العرابية إلى جزيرة سيلان بالهند بعد تعديل الحكم عليهم من الإعدام إلى النفي المؤبد.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 3 - Unit 4 -->
+            <div class="mb-8">
+                <button onclick="toggleSection('lesson3-4')" class="w-full bg-white rounded-xl p-4 shadow-lg flex justify-between items-center hover:bg-teal-50 transition">
+                    <h3 class="text-xl font-bold text-teal-800">📝 الدرس الثالث - الوحدة الرابعة</h3>
+                    <span id="arrow-lesson3-4" class="text-2xl transition-transform">⬇️</span>
+                </button>
+                <div id="lesson3-4" class="section-content mt-4 space-y-3">
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-teal-500">
+                        <span class="bg-teal-500 text-white px-3 py-1 rounded-full text-sm font-bold">80</span>
+                        <p class="mt-2 text-gray-700">أصبحت السلطة الفعلية في يد المعتمد البريطاني بعد عام 1882م وكانت سلطة الخديو صورية فقط لا قيمة لها.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-teal-500">
+                        <span class="bg-teal-500 text-white px-3 py-1 rounded-full text-sm font-bold">81</span>
+                        <p class="mt-2 text-gray-700">قامت سلطات الاحتلال بحل مجلس النواب وأنشأت عدة مجالس صورية لا قيمة لها منها: مجلس شورى القوانين - الجمعية العمومية - الجمعية التشريعية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-teal-500">
+                        <span class="bg-teal-500 text-white px-3 py-1 rounded-full text-sm font-bold">82</span>
+                        <p class="mt-2 text-gray-700">خفضت بريطانيا عدد الجيش المصري إلى 6 آلاف جندي يرأسهم ضابط إنجليزي.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-teal-500">
+                        <span class="bg-teal-500 text-white px-3 py-1 rounded-full text-sm font-bold">83</span>
+                        <p class="mt-2 text-gray-700">توسعت بريطانيا في زراعة القطن لخدمة مصانعها في لندن ودمرت الصناعة المصرية بتسويق المنتجات الأجنبية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-teal-500">
+                        <span class="bg-teal-500 text-white px-3 py-1 rounded-full text-sm font-bold">84</span>
+                        <p class="mt-2 text-gray-700">تم استقالة اللورد كرومر بعد حادثة دنشواي وكان ذلك من جهود مصطفى كامل.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-teal-500">
+                        <span class="bg-teal-500 text-white px-3 py-1 rounded-full text-sm font-bold">85</span>
+                        <p class="mt-2 text-gray-700">تولى رئاسة الحزب الوطني بعد مصطفى كامل هو محمد فريد وأكمل جهود الحركة الوطنية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-teal-500">
+                        <span class="bg-teal-500 text-white px-3 py-1 rounded-full text-sm font-bold">86</span>
+                        <p class="mt-2 text-gray-700">كان مصطفى كامل هو باعث الحركة الوطنية أواخر القرن 19م.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-teal-500">
+                        <span class="bg-teal-500 text-white px-3 py-1 rounded-full text-sm font-bold">87</span>
+                        <p class="mt-2 text-gray-700">تخلى الخديو عباس حلمي الثاني عن تأييد الحركة الوطنية إلى موالاة الاحتلال البريطاني في عهد محمد فريد.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 4 - Unit 4 -->
+            <div class="mb-8">
+                <button onclick="toggleSection('lesson4-4')" class="w-full bg-white rounded-xl p-4 shadow-lg flex justify-between items-center hover:bg-indigo-50 transition">
+                    <h3 class="text-xl font-bold text-indigo-800">📝 الدرس الرابع - الوحدة الرابعة</h3>
+                    <span id="arrow-lesson4-4" class="text-2xl transition-transform">⬇️</span>
+                </button>
+                <div id="lesson4-4" class="section-content mt-4 space-y-3">
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-indigo-500">
+                        <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">88</span>
+                        <p class="mt-2 text-gray-700">بعد انتهاء الحرب العالمية الأولى توجه سعد زغلول والوفد المصري لمقابلة السير ونجت لعرض مطالبهم.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-indigo-500">
+                        <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">89</span>
+                        <p class="mt-2 text-gray-700">مطالب الوفد المصري من المندوب السامي البريطاني السير ونجت هي: إلغاء الحماية البريطانية - إلغاء الرقابة على الصحف - إلغاء الأحكام العرفية - السماح لهم بالسفر إلى باريس.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-indigo-500">
+                        <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">90</span>
+                        <p class="mt-2 text-gray-700">تم نفي سعد زغلول في المرة الأولى إلى جزيرة مالطة وتم نفيه في المرة الثانية إلى جزيرة سيشل.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-indigo-500">
+                        <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">91</span>
+                        <p class="mt-2 text-gray-700">قامت بريطانيا بعزل السير ونجت وتعيين مكانه الجنرال اللنبي الذي سمح للوفد المصري بالسفر إلى باريس لمؤتمر الصلح.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-indigo-500">
+                        <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">92</span>
+                        <p class="mt-2 text-gray-700">تم إنهاء الأحكام العرفية والحماية البريطانية والاعتراف بمصر دولة مستقلة في تصريح 28 فبراير 1922م.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-indigo-500">
+                        <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">93</span>
+                        <p class="mt-2 text-gray-700">تغير المنصب السياسي لحاكم مصر من السلطنة إلى المملكة بعد تصريح 28 فبراير 1922م.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-indigo-500">
+                        <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">94</span>
+                        <p class="mt-2 text-gray-700">تم سحب الجيش المصري من السودان في عهد وزارة زيور باشا رئيس مجلس الشيوخ.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-indigo-500">
+                        <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">95</span>
+                        <p class="mt-2 text-gray-700">تم إلغاء دستور 1923م في عهد وزارة إسماعيل صدقي ووضع دستور 1930م ثم قام الملك فؤاد الأول بإلغاء دستور 1930 وإعادة دستور 1923.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-indigo-500">
+                        <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">96</span>
+                        <p class="mt-2 text-gray-700">رئيس حزب الوفد بعد وفاة سعد زغلول هو مصطفى باشا النحاس الذي عقد معاهدة 1936 مع بريطانيا.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-indigo-500">
+                        <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">97</span>
+                        <p class="mt-2 text-gray-700">كانت وزارة سعد زغلول هي أول وزارة برلمانية وبها أول برلمان مصري وتم استقالتها بعد رفض سعد زغلول تهديد إنذار الجنرال اللنبي بسحب الجيش المصري من السودان.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-indigo-500">
+                        <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">98</span>
+                        <p class="mt-2 text-gray-700">بعد معاهدة 1936 تحولت العلاقة بين مصر وبريطانيا من احتلال إلى تحالف لذلك طالبت بريطانيا من الحكومة المصرية بإعلان الحرب على دول المحور فرفضت الحكومة المصرية فتوترت العلاقة بين بريطانيا والحكومة المصرية.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-indigo-500">
+                        <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">99</span>
+                        <p class="mt-2 text-gray-700">بعد معاهدة 1936م أصبحت القوات البريطانية فقط في منطقة قناة السويس.</p>
+                    </div>
+                    <div class="point-card rounded-lg p-4 shadow border-r-4 border-indigo-500">
+                        <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-bold">100</span>
+                        <p class="mt-2 text-gray-700">قام مصطفى النحاس بإلغاء معاهدة 1936م وأطلق النضال المسلح للشعب المصري ضد بريطانيا في منطقة القناة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Terms Section -->
+        <section id="terms" class="mb-12">
+            <div class="bg-gradient-to-r from-green-600 to-green-800 text-white rounded-2xl p-6 mb-6 shadow-xl">
+                <h2 class="text-2xl md:text-3xl font-bold text-center">📚 المصطلحات والتعريفات</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-green-500">
+                    <h4 class="font-bold text-green-700 text-lg mb-2">حق الانتفاع</h4>
+                    <p class="text-gray-600">نظام طبقته الدولة العثمانية (جعل الأرض الزراعية ملكاً للدولة العثمانية ممثلة في السلطان العثماني)</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-green-500">
+                    <h4 class="font-bold text-green-700 text-lg mb-2">جلاء</h4>
+                    <p class="text-gray-600">رحيل قوات الاحتلال عن البلد المحتل</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-green-500">
+                    <h4 class="font-bold text-green-700 text-lg mb-2">فرمان</h4>
+                    <p class="text-gray-600">أمر يصدره السلطان العثماني واجب التنفيذ</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-green-500">
+                    <h4 class="font-bold text-green-700 text-lg mb-2">مقاومة</h4>
+                    <p class="text-gray-600">رفض الشعوب للاحتلال ومظاهره وإخراجه عن البلد بمختلف الوسائل</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-green-500">
+                    <h4 class="font-bold text-green-700 text-lg mb-2">نظام الاحتكار</h4>
+                    <p class="text-gray-600">نظام تقوم فيه الحكومة ممثلة في محمد علي بتحديد نوع الغلات التي تزرع والمصنوعات التي تنتج وتحديد أثمان بيعها وشرائها في الأسواق</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-green-500">
+                    <h4 class="font-bold text-green-700 text-lg mb-2">اللائحة السعيدية</h4>
+                    <p class="text-gray-600">لائحة أصدرها محمد سعيد باشا بموجبها أصبح للفلاح الحق في توريث الأرض الزراعية</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-green-500">
+                    <h4 class="font-bold text-green-700 text-lg mb-2">الاتفاق الودي</h4>
+                    <p class="text-gray-600">اتفاق عقد بين إنجلترا وفرنسا 1904م نص على انفراد إنجلترا بحكم مصر مقابل انفراد فرنسا بحكم مراكش (المغرب)</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-green-500">
+                    <h4 class="font-bold text-green-700 text-lg mb-2">احتلال</h4>
+                    <p class="text-gray-600">الاستيلاء على أرض الغير بالقوة</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-green-500">
+                    <h4 class="font-bold text-green-700 text-lg mb-2">حماية بريطانية</h4>
+                    <p class="text-gray-600">خضوع مصر المطلق للاحتلال البريطاني</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Historical Figures Section -->
+        <section id="figures" class="mb-12">
+            <div class="bg-gradient-to-r from-orange-600 to-orange-800 text-white rounded-2xl p-6 mb-6 shadow-xl">
+                <h2 class="text-2xl md:text-3xl font-bold text-center">👥 الشخصيات التاريخية وأهم أعمالهم</h2>
+            </div>
+            <div class="space-y-4">
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">👑 سليم الأول</h4>
+                    <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                        <li>سلطان عثماني اتجه بتوسعاته نحو الشرق</li>
+                        <li>انتصر على الصفويين في معركة جالديران 1514م</li>
+                        <li>انتصر على المماليك في الشام في معركة مرج دابق 1516م</li>
+                        <li>انتصر على المماليك في مصر في معركة الريدانية 1517م</li>
+                        <li>قام بترحيل أمهر الصناع والحرفيين إلى الآستانة عاصمة الدولة العثمانية</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">⚔️ قنصوة الغوري</h4>
+                    <p class="text-gray-600">قائد المماليك في الشام وقتل أثناء معركة مرج دابق</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">⚔️ طومان باي</h4>
+                    <p class="text-gray-600">قائد المماليك في مصر في معركة الريدانية وانتهت المعركة بهزيمته</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">🏛️ علي بك الكبير</h4>
+                    <p class="text-gray-600">صاحب أشهر الحركات الاستقلالية ضد الدولة العثمانية وانفرد بحكم مصر عام 1768م</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">🎖️ نابليون بونابرت</h4>
+                    <p class="text-gray-600">قائد الحملة الفرنسية على مصر عام 1798م</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">🦸 محمد كريم</h4>
+                    <p class="text-gray-600">حاكم الإسكندرية الذي تصدى للفرنسيين وقام نابليون بإعدامه رمياً بالرصاص</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">⚓ نلسون</h4>
+                    <p class="text-gray-600">قائد الأسطول البريطاني الذي أغرق الأسطول الفرنسي في أبي قير البحرية</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">🎖️ كليبر</h4>
+                    <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                        <li>القائد الثاني للحملة الفرنسية بعد رحيل نابليون إلى فرنسا</li>
+                        <li>كان من أنصار الرحيل عن مصر</li>
+                        <li>عقد اتفاقية العريش مع الدولة العثمانية</li>
+                        <li>قام بإخماد ثورة القاهرة الثانية بالعنف ودمر حي بولاق بالمدافع</li>
+                        <li>قتل على يد سليمان الحلبي</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">🗡️ أحمد باشا الجزار</h4>
+                    <p class="text-gray-600">والي عكا الذي تصدى لحملة نابليون على المدينة</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">📿 عمر مكرم</h4>
+                    <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                        <li>نقيب الأشراف</li>
+                        <li>قائد المصريين في ثورة القاهرة الثانية</li>
+                        <li>لعب دوراً مهماً في تولية محمد علي الحكم بعد الثورة على خورشيد باشا</li>
+                        <li>نفاه محمد علي إلى دمياط للانفراد بالحكم</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">👨‍✈️ أحمد عرابي</h4>
+                    <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                        <li>قاد مظاهرة عابدين في 9 سبتمبر 1881م</li>
+                        <li>عين وزيراً للجهادية والبحرية في وزارة محمود سامي البارودي</li>
+                        <li>تم القبض عليه بعد الاحتلال البريطاني وحكم عليه بالإعدام ثم عدل الحكم إلى النفي المؤبد على جزيرة سيلان</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">🇪🇬 مصطفى كامل</h4>
+                    <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                        <li>زعيم مصري تولى قيادة الحركة الوطنية في أواخر القرن الـ 19م</li>
+                        <li>أسس جريدة اللواء عام 1900</li>
+                        <li>أسس الحزب الوطني عام 1907م</li>
+                        <li>دعا إلى إنشاء الجامعة المصرية التي أنشئت عام 1908م</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">🇪🇬 محمد فريد</h4>
+                    <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                        <li>زعيم مصري تولى زعامة الحزب الوطني بعد وفاة مصطفى كامل</li>
+                        <li>طالب بإنشاء مجلس نيابي ونقابات للعمال</li>
+                        <li>دعا إلى إنشاء مدارس الشعب الليلية وجعل التعليم إلزامياً وبالمجان في المرحلة الابتدائية</li>
+                        <li>وقف ضد مشروع مد امتياز قناة السويس 40 عاماً أخرى مما أدى إلى فشل المشروع</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">🇪🇬 سعد زغلول</h4>
+                    <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                        <li>تولى رئاسة الوفد المصري عام 1918م الذي عرض المطالب على السير ونجت</li>
+                        <li>نفي للمرة الأولى إلى جزيرة مالطة مارس 1919م</li>
+                        <li>نفي للمرة الثانية إلى جزيرة سيشل عام 1921م</li>
+                        <li>شكل أول وزارة برلمانية عرفت باسم وزارة الشعب</li>
+                        <li>استقالت وزارته بعد إنذار الحكومة البريطانية عام 1924م</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg hover:shadow-xl transition">
+                    <h4 class="font-bold text-orange-700 text-xl mb-3 flex items-center gap-2">🇪🇬 مصطفى النحاس باشا</h4>
+                    <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                        <li>رئيس حزب الوفد بعد وفاة سعد زغلول</li>
+                        <li>قام بتوقيع معاهدة 1936م مع الإنجليز</li>
+                        <li>قام بإلغاء معاهدة 1936م في أكتوبر 1951م</li>
+                        <li>تولى رئاسة الوزراء بعد حادث فبراير 1942م</li>
+                        <li>أطلق حرية الشعب للنضال المسلح ضد القوات البريطانية في القناة</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explain Questions Section -->
+        <section id="explain" class="mb-12">
+            <div class="bg-gradient-to-r from-red-600 to-red-800 text-white rounded-2xl p-6 mb-6 shadow-xl">
+                <h2 class="text-2xl md:text-3xl font-bold text-center">❓ أهم أسئلة بم تفسر..؟</h2>
+            </div>
+            <div class="space-y-4">
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">1- فشل نابليون في فتح عكا؟</h4>
+                    <p class="text-gray-600">بسبب مقاومة أهالي عكا بقيادة أحمد باشا الجزار - ومساعدة الأسطول البريطاني لهم</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">2- فشل حركة علي بك الكبير؟</h4>
+                    <p class="text-gray-600">بسبب انحياز محمد بك أبو الدهب إلى السلطان العثماني واتفاقه معه ضد علي بك الكبير</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">3- حمل نظام الحكم العثماني في ثناياه عوامل ضعفه؟</h4>
+                    <p class="text-gray-600">بسبب قصر مدة حكم الوالي وزيادة سلطة الديوان والحامية</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">4- تدهور الزراعة في ظل حكم العثمانيين؟</h4>
+                    <p class="text-gray-600">بسبب تطبيق نظام الالتزام وحق الانتفاع وإهمال مشاريع الري والزراعة</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">5- تدهور الصناعة في ظل حكم العثمانيين؟</h4>
+                    <p class="text-gray-600">بسبب تدهور الزراعة وإرسال أمهر الصناع والحرفيين إلى الآستانة</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">6- تدهور التجارة الداخلية في مصر؟</h4>
+                    <p class="text-gray-600">بسبب تدهور الزراعة والصناعة - وافتقاد الأمن - غارات البدو - إهمال الطرق</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">7- اتسمت الحياة الفكرية والثقافية خلال الحكم العثماني بالجمود والتخلف؟</h4>
+                    <p class="text-gray-600">بسبب العزلة التي فرضها العثمانيون على مصر</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">8- اصطحب نابليون معه مجموعة من العلماء في حملته على مصر؟</h4>
+                    <p class="text-gray-600">لدراسة أحوال مصر في جميع النواحي واستغلال مواردها</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">9- توجه نابليون إلى الشام عام 1799؟</h4>
+                    <p class="text-gray-600">لمقابلة الجيش العثماني القادم من الشام قبل أن يصل إلى مصر (الحملة البرية)</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">10- ثورة الشعب المصري عام 1804م؟</h4>
+                    <p class="text-gray-600">بسبب فرض الولاة العثمانيين والمماليك الضرائب والإتاوات على الأهالي</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">11- فشل اتفاقية العريش عام 1800؟</h4>
+                    <p class="text-gray-600">بسبب رفض بريطانيا إلا أن يسلم الفرنسيون أنفسهم كأسرى حرب</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">12- رحيل نابليون إلى فرنسا سراً بعد موقعة أبي قير البرية؟</h4>
+                    <p class="text-gray-600">بسبب تحالف الدول الأوروبية ضد فرنسا</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">13- عقد كليبر اتفاقية العريش؟</h4>
+                    <p class="text-gray-600">لأن كليبر أدرك استحالة بقاء الحملة في مصر والأخطار تهددها من كل جانب</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">14- نفي محمد علي للسيد عمر مكرم إلى دمياط؟</h4>
+                    <p class="text-gray-600">لأن محمد علي أراد أن ينفرد بحكم مصر دون رقابة شعبية</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">15- تخلص محمد علي من المماليك في مذبحة القلعة؟</h4>
+                    <p class="text-gray-600">لأنهم مصدر القلق والفوضى</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">16- معارضة الشعب المصري لدستور 1930م؟</h4>
+                    <p class="text-gray-600">لأن دستور 1930 أعطى الملك المزيد من السلطات وأهدر سلطات الأمة</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">17- حادث فبراير 1942م؟</h4>
+                    <p class="text-gray-600">بسبب مماطلة الملك فاروق في الاستجابة لمطلب بريطانيا بتعيين مصطفى النحاس رئيساً للحكومة</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">18- استقال سعد زغلول من الوزارة عام 1924م؟</h4>
+                    <p class="text-gray-600">بسبب رفضه لإنذار اللورد اللنبي بسحب الجيش المصري من السودان</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">19- أنشأ نابليون عدة دواوين منها الديوان العام والقاهرة والأقاليم؟</h4>
+                    <p class="text-gray-600">لتدريب الأعيان والعلماء المصريين على مجالس الشورى</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">20- حملة فريزر على مصر؟</h4>
+                    <p class="text-gray-600">لاحتلال مصر وتعيين محمد بك الألفي وخلع محمد علي من الحكم</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">21- قيام الثورة العرابية؟</h4>
+                    <p class="text-gray-600">بسبب ازدياد التدخل الأجنبي في شئون مصر نتيجة للقروض - فقدان مصر نصيبها من أسهم شركة قناة السويس - المؤثرات الفكرية الغربية - سوء أحوال مصر الاقتصادية في عهد وزارة رياض باشا - اضطهاد عثمان رفقي ناظر الجهادية للضباط المصريين ومنع ترقيتهم</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-red-500">
+                    <h4 class="font-bold text-red-700 mb-2">22- فشل الثورة العرابية؟</h4>
+                    <p class="text-gray-600">بسبب عدم التكافؤ بين القوتين المصرية والبريطانية - تواطؤ شركة قناة السويس مع القوات البريطانية - إصدار السلطان العثماني منشور بإعلان عصيان عرابي - ميول بعض العناصر المصرية لبريطانيا والخديو - عدم إدراك عرابي لأهمية التعبئة الشعبية - الظروف الدولية لم تكن في صالح مصر</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Questions Section -->
+        <section id="results" class="mb-12">
+            <div class="bg-gradient-to-r from-teal-600 to-teal-800 text-white rounded-2xl p-6 mb-6 shadow-xl">
+                <h2 class="text-2xl md:text-3xl font-bold text-center">📊 ما النتائج المترتبة على..؟</h2>
+            </div>
+            <div class="space-y-4">
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">1- فشل حركة علي بك الكبير؟</h4>
+                    <p class="text-gray-600">عادت مصر ولاية عثمانية مرة أخرى تحت حكم شيخ البلد محمد بك أبو الدهب</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">2- إرسال أمهر الصناع والحرفيين إلى الآستانة عاصمة الدولة العثمانية؟</h4>
+                    <p class="text-gray-600">تأخر وتدهور الصناعة وأصبحت بسيطة ورديئة</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">3- ثورة القاهرة الثانية؟</h4>
+                    <p class="text-gray-600">تدمير حي بولاق بالمدافع - اشتد كليبر في فرض الضرائب ومصادرة الأموال والممتلكات</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">4- مذبحة يافا البشرية؟</h4>
+                    <p class="text-gray-600">استبسال أهالي عكا في الدفاع عن مدينتهم وفشل نابليون في دخول عكا</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">5- اتفاقية العريش؟</h4>
+                    <p class="text-gray-600">فشلت اتفاقية العريش - هاجم كليبر القوات العثمانية وأعادهم إلى الشام مرة أخرى</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">6- اكتشاف حجر رشيد؟</h4>
+                    <p class="text-gray-600">أدى إلى فك رموز الكتابة المصرية والتعرف على التاريخ المصري القديم</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">7- معركة نفارين 1827م؟</h4>
+                    <p class="text-gray-600">أدى إلى هزيمة الجيش المصري وتحطيم الأسطول المصري</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">8- حروب شبه الجزيرة العربية؟</h4>
+                    <p class="text-gray-600">القضاء على الحركة الوهابية - سيطرة محمد علي على شبه الجزيرة العربية</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">9- ضم محمد علي للسودان؟</h4>
+                    <p class="text-gray-600">امتداد النفوذ المصري على جنوب السودان - إنشاء مدينة الخرطوم - اكتشاف منابع نهر النيل</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">10- مظاهرة عابدين؟</h4>
+                    <p class="text-gray-600">اضطر الخديو توفيق للموافقة على مطالب الجيش والأمة وعزل رياض باشا وإسناد الوزارة إلى شريف باشا</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">11- معركة التل الكبير 1882م؟</h4>
+                    <p class="text-gray-600">هزيمة الجيش المصري واتجاه البريطانيين إلى القاهرة لاحتلالها</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">12- تنديد مصطفى كامل بحادثة دنشواي؟</h4>
+                    <p class="text-gray-600">استقالة اللورد كرومر</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">13- عقد الاتفاق الودي 1904م؟</h4>
+                    <p class="text-gray-600">تخلت فرنسا عن مساندة مصطفى كامل</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">14- حادثة فبراير 1942م؟</h4>
+                    <p class="text-gray-600">قبل الملك فاروق الإنذار البريطاني ووافق على تعيين مصطفى باشا النحاس رئيساً للحكومة</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">15- معارضة الشعب المصري لدستور 1930م؟</h4>
+                    <p class="text-gray-600">قام الملك فؤاد بإلغاء دستور 1930 وإعادة دستور 1923م</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">16- صدور تصريح 28 فبراير 1922؟</h4>
+                    <p class="text-gray-600">أعلن السلطان فؤاد نفسه ملكاً على البلاد مارس 1922م - أعيدت وزارة الخارجية المصرية - شكلت وزارة عبد الخالق ثروت لجنة من 30 عضو لإعداد دستور عرف بدستور 1923م</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">17- إلغاء مصطفى النحاس باشا معاهدة 1936م؟</h4>
+                    <p class="text-gray-600">إطلاق الحرية للشعب للنضال المسلح ضد القوات البريطانية في القناة وقامت مجموعة من الفدائيين بمهاجمة المعسكرات البريطانية</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">18- معاهدة 1936م؟</h4>
+                    <p class="text-gray-600">انتهاء احتلال مصر عسكرياً - انضمام مصر لعصبة الأمم - إلغاء الامتيازات الأجنبية - عودة الجيش المصري للسودان</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">19- صدور دستور 1923م؟</h4>
+                    <p class="text-gray-600">إجراء الانتخابات العامة في مصر وحصل حزب الوفد على الأغلبية - شكل سعد زغلول أول وزارة برلمانية عرفت باسم وزارة الشعب - افتتاح أول برلمان مصري</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-lg border-r-4 border-teal-500">
+                    <h4 class="font-bold text-teal-700 mb-2">20- اغتيال السير لي ستاك؟</h4>
+                    <p class="text-gray-600">قدم الجنرال اللنبي إنذار للحكومة المصرية وطلب من الحكومة المصرية سحب الجيش المصري من السودان فرفضت وزارة سعد زغلول المطالب واستقالت - تألفت وزارة جديدة برئاسة زيور باشا وقبل إنذار الجنرال اللنبي</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-4">
+                <h3 class="text-2xl font-bold mb-2">📚 التوقعات النهائية 2026</h3>
+                <p class="text-blue-200">مستشار الدراسات الإجتماعية للشهادة الإعدادية</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 mb-4">
+                <div class="flex items-center gap-2">
+                    <span>👨‍🏫</span>
+                    <span>إعداد / مستر جابر</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span>🏫</span>
+                    <span>The British School, Alexandria "BSA"</span>
+                </div>
+                <a href="mailto:mgaber@bsalex.net" class="flex items-center gap-2 hover:text-yellow-300 transition">
+                    <span>📧</span>
+                    <span>mgaber@bsalex.net</span>
+                </a>
+            </div>
+            <p class="text-sm text-blue-300">بالتوفيق والنجاح لجميع الطلاب 🎓</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTop" onclick="scrollToTop()" class="scroll-top fixed bottom-8 left-8 bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-lg transition z-50">
+        ⬆️
+    </button>
+
+    <script>
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            const arrow = document.getElementById('arrow-' + sectionId);
+            
+            if (section.classList.contains('active')) {
+                section.classList.remove('active');
+                arrow.textContent = '⬇️';
+            } else {
+                section.classList.add('active');
+                arrow.textContent = '⬆️';
+            }
+        }
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            const headerOffset = 200;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollTopBtn = document.getElementById('scrollTop');
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Open first sections by default
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleSection('lesson1-3');
+        });
+    </script>
+    <!-- Side Tabs -->
+    <div class="side-tabs">
+        <div class="side-tab unit3-tab" onclick="scrollToSection('unit3')">
+            📖 الوحدة الثالثة
+        </div>
+        <div class="side-tab unit4-tab" onclick="scrollToSection('unit4')">
+            📖 الوحدة الرابعة
+        </div>
+        <div class="side-tab terms-tab" onclick="scrollToSection('terms')">
+            📚 المصطلحات
+        </div>
+        <div class="side-tab figures-tab" onclick="scrollToSection('figures')">
+            👥 الشخصيات
+        </div>
+        <div class="side-tab explain-tab" onclick="scrollToSection('explain')">
+            ❓ بم تفسر
+        </div>
+        <div class="side-tab results-tab" onclick="scrollToSection('results')">
+            📊 ما النتائج
+        </div>
+    </div>
+</body>
+</html>
